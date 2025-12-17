@@ -1,0 +1,18 @@
+import mysql.connector as myc
+
+def sql_Data():
+    cool = myc.connect(host='localhost', user='root', passwd='root')
+
+    mycur = cool.cursor()                     # Statement 1
+
+    print('Student marks more than 75')
+
+    mycur.execute("SELECT * FROM student WHERE marks > 75")   # Statement 2
+
+    data = mycur.fetchall()                  # Statement 3
+    
+    for i in data:
+        print(i)
+
+    print()
+sql_Data()
